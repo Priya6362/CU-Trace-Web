@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import {  HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './hooks/useAuth';
 import Login from './components/auth/Login';
 import Signup from './components/auth/Signup';
@@ -24,7 +24,7 @@ function App() {
   }
 
   return (
-    <BrowserRouter>
+    < HashRouter>
       <Routes>
         <Route path="/login" element={!user ? <Login /> : <Navigate to="/dashboard" />} />
         <Route path="/signup" element={!user ? <Signup /> : <Navigate to="/dashboard" />} />
@@ -44,7 +44,7 @@ function App() {
         <Route path="/admin-tickets" element={user && userProfile?.role === 'admin' ? <AdminTickets /> : <Navigate to="/dashboard" />} />
         <Route path="/" element={<Navigate to="/dashboard" />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
